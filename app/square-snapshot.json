@@ -17,6 +17,12 @@
     "amountCents": 450,
     "currency": "USD"
   },
+  "2SYL2BZRVBV3IPC7QHP3LDOX": {
+    "label": "*Maple Bourbon*",
+    "price": "5.75",
+    "amountCents": 575,
+    "currency": "USD"
+  },
   "2UE2ZUXVMF5LSFR4ZP2E4JCI": {
     "label": "Sparkling Agua Fresca Can",
     "price": "3.00",
@@ -59,6 +65,12 @@
     "amountCents": 400,
     "currency": "USD"
   },
+  "3YME4TGQUMJINGAFTYU4EG5W": {
+    "label": "Sugar Cookie",
+    "price": "+1.00",
+    "amountCents": 100,
+    "currency": "USD"
+  },
   "42Y2NOFWXEDKXA6W7RUWVA4D": {
     "label": "Bacon, Egg and Cheese Taco",
     "price": "4.50",
@@ -69,6 +81,12 @@
     "label": "Hibiscus Tea",
     "price": "4.50",
     "amountCents": 450,
+    "currency": "USD"
+  },
+  "4DSVQCTIQ4AXGYEUHDZUFWN7": {
+    "label": "*Santa's Favorite*",
+    "price": "6.00",
+    "amountCents": 600,
     "currency": "USD"
   },
   "56MKEE7I7CMNNBSA77237UDY": {
@@ -87,6 +105,12 @@
     "label": "Mexico - La Chilana",
     "price": "18.00",
     "amountCents": 1800,
+    "currency": "USD"
+  },
+  "5QTHLQXVI4WUCQ3O24APQKL2": {
+    "label": "Maple Bourbon",
+    "price": "+1.00",
+    "amountCents": 100,
     "currency": "USD"
   },
   "5THHVX766Q2HRJALJCT3N2BD": {
@@ -159,12 +183,6 @@
     "label": "Tote Bag",
     "price": "6.00",
     "amountCents": 600,
-    "currency": "USD"
-  },
-  "BEHZWCPMHLWAB7PHIGUTTUGL": {
-    "label": "Guava",
-    "price": "+1.00",
-    "amountCents": 100,
     "currency": "USD"
   },
   "BLCCH3R6DCGOVFDSBZE5MY76": {
@@ -279,6 +297,12 @@
     "label": "Slow Sunday button 2 for $5",
     "price": "5.00",
     "amountCents": 500,
+    "currency": "USD"
+  },
+  "H2L34S5PMCHHC6BFN2SJCP3J": {
+    "label": "*Bright Lights*",
+    "price": "7.00",
+    "amountCents": 700,
     "currency": "USD"
   },
   "HH2CTUKRHP7MLJGK7R5WKZ6G": {
@@ -408,7 +432,7 @@
     "currency": "USD"
   },
   "MHODX6TKEKHVAWHH4U7D6J2H": {
-    "label": "Cold Foam",
+    "label": "Cold Foam(Vanilla)",
     "price": "+1.00",
     "amountCents": 100,
     "currency": "USD"
@@ -465,6 +489,12 @@
     "label": "Open Water",
     "price": "4.00",
     "amountCents": 400,
+    "currency": "USD"
+  },
+  "PDD3AIV3B2AJZIFD3WJO7RZ6": {
+    "label": "Sugar Cookie Cold Foam",
+    "price": "+1.50",
+    "amountCents": 150,
     "currency": "USD"
   },
   "PJI7N6AXP32IUT6WRDQGZP7U": {
@@ -714,7 +744,7 @@
     "currency": "USD"
   },
   "WWEKLY7V2BG2OL7FLHTYES3P": {
-    "label": "Falling Leaves",
+    "label": "*Falling Gingerbread Man*",
     "price": "5.75",
     "amountCents": 575,
     "currency": "USD"
@@ -735,6 +765,12 @@
     "label": "Tequila Almond Croissant",
     "price": "5.25",
     "amountCents": 525,
+    "currency": "USD"
+  },
+  "XKHMGWH4LO6QOA6AW63WEFDJ": {
+    "label": "Peppermint Mocha",
+    "price": "+1.00",
+    "amountCents": 100,
     "currency": "USD"
   },
   "XKKHZ7EW7S4JMISSFQBLVONP": {
@@ -789,12 +825,6 @@
     "label": "Papa La Mexicana",
     "price": "4.00",
     "amountCents": 400,
-    "currency": "USD"
-  },
-  "ZASHWJWDHS32P7DPJXPKWGE5": {
-    "label": "Coconut",
-    "price": "+1.00",
-    "amountCents": 100,
     "currency": "USD"
   },
   "ZN3D6AVYYWUNMS64JOYOSFIJ": {
