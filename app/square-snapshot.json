@@ -53,6 +53,12 @@
     "amountCents": 500,
     "currency": "USD"
   },
+  "3BZNDTJESDV2CA22PCDI3ZMP": {
+    "label": "pipes brew",
+    "price": "3.00",
+    "amountCents": 300,
+    "currency": "USD"
+  },
   "3CRRCGSZ4DMVKARC3IXCNVFQ": {
     "label": "Oat Milk",
     "price": "+0.75",
