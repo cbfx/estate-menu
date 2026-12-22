@@ -30,10 +30,7 @@ export default function Featured() {
       </div>
       <NowPlaying />
       <div className={`${styles.items} ${styles.onBar}`}>
-        <div className={styles.header} style={hang("On")}>
-          On espresso bar:
-        </div>
-        <div style={hang(data.name)}>{data.name}</div>
+        {data.name && <div style={hang("Y")}>You are currently drinking {data.name}.</div>}
       </div>
       <img className={styles.photo} src={data.imageUrl} alt={data.name ?? "Espresso of the day"} />
     </div>
