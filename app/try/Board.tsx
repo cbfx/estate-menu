@@ -31,16 +31,14 @@ function List({ rows, col, price, line }: { rows: Row[]; col: number; price: num
   );
 }
 
-export default function Board({ picture }: { picture: boolean }) {
+export default function Board() {
   // Latte last, so its extras follow it and the six drinks stay one block.
   const drinks = espresso.filter((r) => r.kind === "espresso").sort((a, b) => +(a.name === "Latte") - +(b.name === "Latte"));
   const extras = espresso.filter((r) => r.kind !== "espresso");
   const [more, specialty, not] = sections.map((g) => g.filter((r) => r.kind !== "header"));
-  const list = picture ? { col: 11, price: 18 } : { col: 12, price: 19 };
-  const name = <div style={hang(featured.name)}>{featured.name}</div>;
-  const wifi = <div style={hang("c")}>coffeetime1234</div>;
+  const list = { col: 14, price: 21 };
   return (
-    <div className={`${s.page} ${picture ? s.three : s.two}`} data-try>
+    <div className={s.page} data-try>
       <div className={s.drinks}>
         {drinks.map((r) => (
           <div key={r.name} className={s.drink} style={hang(r.name)}>
@@ -48,27 +46,20 @@ export default function Board({ picture }: { picture: boolean }) {
           </div>
         ))}
       </div>
-      <List rows={extras} col={0} price={8} line={12} />
+      <List rows={extras} col={0} price={5} line={12} />
+
+      {/* Today's coffee: from the top of Latte to the last line of the list, its name below. */}
+      <div className={s.photo} style={vars({ "--ratio": INK.ratio })}>
+        <img src={featured.imageUrl ?? ""} alt="" style={{ left: `${-INK.x * 100}%`, top: `${-INK.y * 100}%`, width: `${INK.w * 100}%`, height: `${INK.h * 100}%` }} />
+      </div>
+      <At col={8} line={18} to={13}><div className={s.list}><div style={hang(featured.name)}>{featured.name}</div></div></At>
+
       <List rows={more} {...list} line={1} />
       <List rows={specialty} {...list} line={4} />
       <List rows={not} {...list} line={10} />
-      {picture ? (
-        <>
-          <At col={20} line={1} to={25}><div className={s.list}>{wifi}<div className={s.ticker}><NowPlaying /></div></div></At>
-          <At col={20} line={8} to={25}><div className={s.list}>{name}</div></At>
-          <At col={20} line={10} to={25}>
-            <div className={s.photo} style={vars({ "--ratio": INK.ratio })}>
-              <img src={featured.imageUrl ?? ""} alt="" style={{ left: `${-INK.x * 100}%`, top: `${-INK.y * 100}%`, width: `${INK.w * 100}%`, height: `${INK.h * 100}%` }} />
-            </div>
-          </At>
-        </>
-      ) : (
-        <>
-          <At col={0} line={18} to={5}><div className={s.list}>{wifi}</div></At>
-          <At col={5} line={18} to={11}><div className={`${s.list} ${s.ticker}`}><NowPlaying /></div></At>
-          <At col={12} line={18} to={21}><div className={s.list}>{name}</div></At>
-        </>
-      )}
+      <At col={14} line={18} to={22}>
+        <div className={s.list}><div style={hang("c")}>coffeetime1234</div><div className={s.ticker}><NowPlaying /></div></div>
+      </At>
       <Grid />
     </div>
   );
