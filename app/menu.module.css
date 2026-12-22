@@ -185,6 +185,49 @@
   }
 }
 
+/* ---- wide screens: smaller drinks in a narrower column, so the other two can be big, edge to edge.
+   --unit is 16.875px at 1920x1080. A list line is 3 units and a drink 6, so every drink is level with a line of the list. */
+@media (min-aspect-ratio: 3001/2000) and (min-width: 601px) {
+  .container {
+    --unit: min(calc(100vw / 113.7778), calc(100vh / 64));
+    --rows: repeat(9, calc(var(--unit) * 4.25)) calc(var(--unit) * 1.75);
+    /* One scale, each step 1.4 times the last. At 1080p: extras 30, everything else 42, wi-fi 59, drinks 83. */
+    --item: calc(var(--unit) * 2.5);
+    --body: calc(var(--item) / 1.4);
+    --middle: calc(var(--item) * 1.4);
+    --display: calc(var(--item) * 1.4 * 1.4);
+    grid-template-columns: calc(var(--unit) * 36.5) calc(var(--unit) * 37) calc(var(--unit) * 32);
+    grid-template-rows: calc(var(--unit) * 55.75);
+    gap: 0;
+  }
+  .primaryColumn,
+  .featured { grid-template-rows: var(--rows); row-gap: calc(var(--unit) * 1.75); }
+  .primaryColumn { grid-column: 1; }
+  .secondaryColumn { grid-column: 2; display: block; }
+  .secondaryColumn > * + * { margin-top: calc(var(--unit) * 3); } /* one empty line between sections */
+  .featured { grid-column: 3; }
+  .espressoItem { --pitch: calc(var(--unit) * 6); }
+  .secondaryColumn .items,
+  .featured .items,
+  .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
+  .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); }
+  .item { grid-template-columns: calc(var(--unit) * 5.5) minmax(0, 1fr); column-gap: var(--unit); }
+  .secondaryColumn .header { padding-left: calc(var(--unit) * 6.5); }
+  .wifi { --pitch: calc(var(--unit) * 6); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 6); }
+  .photo { width: calc(var(--unit) * 27.4); }
+  .espressoItem .price {
+    font-size: var(--item);
+    transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
+  }
+  .container .grid {
+    --line: var(--unit);
+    --cap: calc(var(--unit) * 0.75);
+    grid-template-rows: var(--rows);
+    row-gap: calc(var(--unit) * 1.75);
+  }
+}
+
 /* ---- phones */
 @media (max-width: 600px) {
   .container {
