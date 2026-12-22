@@ -34,8 +34,8 @@ export default function Featured() {
       <img className={styles.photo} src={data.imageUrl} alt={data.name ?? "Espresso of the day"} />
       <NowPlaying />
       {/* Points at the amp, which sits right below this corner of the screen. */}
-      <svg className={styles.arrow} viewBox="0 0 48 84" fill="none" stroke="currentColor" strokeWidth={5} aria-hidden="true">
-        <path d="M24 0V80M3.5 59.5 24 80 44.5 59.5" />
+      <svg className={styles.arrow} viewBox="0 0 48 64" fill="none" stroke="currentColor" strokeWidth={5} aria-hidden="true">
+        <path d="M24 0V60M3.5 39.5 24 60 44.5 39.5" />
       </svg>
     </div>
   );
