@@ -158,6 +158,30 @@
   object-position: left bottom;
 }
 
+/* ---- the shop's projector: narrow gutters, and everything but the drinks and Latte's extras a step bigger.
+   --unit is 10.5px at 1024x768. A drink is 8 units tall, a list line 3, and every column starts on a whole unit. */
+@media (max-aspect-ratio: 3/2) and (min-width: 601px) {
+  .container {
+    --unit: calc(var(--u) * 0.375);
+    --item: calc(var(--unit) * 1.6667 / 0.7);
+    grid-template-columns: calc(var(--unit) * 39) calc(var(--unit) * 34) calc(var(--unit) * 23);
+    column-gap: 0;
+  }
+  .primaryColumn { grid-column: 1; }
+  .secondaryColumn { grid-column: 2; }
+  .featured { grid-column: 3; }
+  .secondaryColumn .items,
+  .featured .items,
+  .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
+  .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 7 - var(--gutter)) minmax(0, 1fr); }
+  .secondaryColumn .header { padding-left: calc(var(--unit) * 7); }
+  .espressoItem .price {
+    font-size: var(--item);
+    transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
+  }
+  .wifi { margin-top: calc(var(--unit) * 3); }
+}
+
 /* ---- phones */
 @media (max-width: 600px) {
   .container {
