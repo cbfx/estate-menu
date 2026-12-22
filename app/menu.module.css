@@ -70,7 +70,7 @@
   --pitch: var(--u);
   composes: text;
 }
-/* The price starts on one column and the name on the next, in every list, so the eye never crosses a gap to match them. */
+/* The price ends its square and the name starts the next, in every list, so the two always sit side by side. */
 .item {
   display: grid;
   grid-template-columns: var(--quarter) minmax(0, 1fr);
@@ -79,6 +79,7 @@
 .item .price {
   grid-row: 1;
   grid-column: 1;
+  text-align: right;
 }
 .secondaryColumn .header { padding-left: calc(var(--u) * 3); }
 .price {

@@ -23,9 +23,7 @@ export default function MenuRow({ price, name, kind }: Row) {
   return (
     <div className={styles.item}>
       <span style={hang(name)}>{name}</span>
-      <span className={styles.price} style={hang(price)}>
-        {price}
-      </span>
+      <span className={styles.price}>{price}</span>
     </div>
   );
 }
