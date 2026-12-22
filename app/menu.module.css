@@ -107,12 +107,10 @@
   margin-right: 0.3em;
   vertical-align: -0.12em;
 }
-/* No room for the sign beside the password on squarer screens, so a heading above it says what it is. */
-.wifiLabel { display: none; }
+/* No room for the sign beside the password on squarer screens. */
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .wifiIcon { display: none; }
-  .wifiLabel { display: block; grid-row: 1; }
-  .wifi { margin-top: var(--u); letter-spacing: -0.03em; }
+  .wifi { margin-left: -0.049em; letter-spacing: -0.03em; }
   .featured .nowPlaying { grid-row: 2; margin-top: 0; }
 }
 
@@ -184,7 +182,6 @@
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
   }
-  .wifi { margin-top: calc(var(--unit) * 3); }
 }
 
 /* ---- phones */
