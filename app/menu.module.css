@@ -180,8 +180,8 @@
   .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); } /* five lines, first to last nine units */
   .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 6) minmax(0, 1fr); column-gap: var(--unit); }
   .photo { width: calc(var(--unit) * 23); margin-bottom: calc(var(--unit) * 22.4); }
-  .featured .nowPlaying { margin-top: calc(var(--unit) * 42); }
-  .arrow { margin-top: calc(var(--unit) * 45.5); height: calc(var(--unit) * 5); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 45); }
+  .arrow { margin-top: calc(var(--unit) * 48.5); height: calc(var(--unit) * 5); }
   .secondaryColumn .header { padding-left: calc(var(--unit) * 7); }
   .onBar { grid-row: 2; }
   .espressoItem .price {
@@ -221,8 +221,8 @@
   .onBar { grid-row: 2; }
   .wifi { --pitch: calc(var(--unit) * 6); }
   .photo { width: calc(var(--unit) * 27.4); margin-bottom: calc(var(--unit) * 15); }
-  .featured .nowPlaying { margin-top: calc(var(--unit) * 42); } /* level with a line of the list */
-  .arrow { margin-top: calc(var(--unit) * 45.25); height: calc(var(--unit) * 5.25); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 45); } /* level with a line of the list */
+  .arrow { margin-top: calc(var(--unit) * 48.25); height: calc(var(--unit) * 5.25); }
   .espressoItem .price {
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
