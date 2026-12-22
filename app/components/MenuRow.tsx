@@ -3,6 +3,14 @@ import { hang } from "../hang";
 import type { Row } from "../menu-data";
 
 export default function MenuRow({ price, name, kind }: Row) {
+  if (kind === "header") {
+    return (
+      <div className={styles.header} style={hang(name)}>
+        {name}
+      </div>
+    );
+  }
+
   if (kind === "espresso") {
     return (
       <div className={styles.espressoItem} style={hang(name)}>
