@@ -70,7 +70,7 @@
   --pitch: var(--u);
   composes: text;
 }
-/* The price has the first square and the name starts on the next, so the eye never crosses a gap to match them. */
+/* The price starts on one column and the name on the next, in every list, so the eye never crosses a gap to match them. */
 .item {
   display: grid;
   grid-template-columns: var(--quarter) minmax(0, 1fr);
@@ -79,9 +79,7 @@
 .item .price {
   grid-row: 1;
   grid-column: 1;
-  text-align: right;
 }
-.primaryColumn .item .price { text-align: left; } /* in line with the drinks above */
 .secondaryColumn .header { padding-left: calc(var(--u) * 3); }
 .price {
   white-space: nowrap;
