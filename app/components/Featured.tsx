@@ -11,11 +11,6 @@ export default function Featured() {
 
   return (
     <div className={styles.featured}>
-      <div className={`${styles.items} ${styles.wifiLabel}`}>
-        <div className={styles.header} style={hang("W")}>
-          Wi-Fi
-        </div>
-      </div>
       <div className={styles.wifi}>
         <svg
           className={styles.wifiIcon}
