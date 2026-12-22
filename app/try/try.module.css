@@ -1,0 +1,55 @@
+/*
+ * The projector's grid. 1024x768 at an 11.7px baseline is 25 columns by 9 rows:
+ *   a row is 7 baselines, a column about half a row, body text every 3 baselines.
+ *   Capitals: body 1.5 baselines, big drinks 3.5. Both hang from the row's top and stand on a baseline (offset half a line).
+ */
+.page {
+  --line: min(calc(100vw / 87.5), calc(100vh / 64));
+  --col-w: calc(var(--line) * 3.45);
+  --body: calc(var(--line) * 1.5 / 0.7);
+  --big: calc(var(--line) * 3.5 / 0.7);
+  --pitch: calc(var(--line) * 3);
+  position: relative;
+  width: calc(var(--col-w) * 25);
+  height: calc(var(--line) * 59.5);
+}
+.at {
+  position: absolute;
+  left: calc(var(--col-w) * var(--col));
+  top: calc(var(--line) * 7 * var(--row));
+  width: calc(var(--col-w) * var(--span));
+}
+.list {
+  position: relative;
+  top: calc(var(--pitch) / -2 + var(--body) * 0.359);
+  font-size: var(--body);
+  line-height: var(--pitch);
+}
+.item { position: relative; padding-right: calc(var(--col-w) * 2); }
+.price, .drinkPrice { color: var(--quiet); white-space: nowrap; }
+.price { position: absolute; top: 0; left: calc(var(--col-w) * var(--price)); }
+.drinkPrice { position: absolute; left: calc(var(--col-w) * var(--price)); }
+.header { position: relative; width: max-content; margin-left: var(--hang); color: var(--quiet); white-space: nowrap; }
+.header::after { content: ""; position: absolute; left: calc(var(--hang) * -1); right: 0; bottom: calc(var(--line) * 0.35); height: calc(var(--line) * 0.16); background: currentColor; }
+.drink {
+  position: absolute;
+  top: calc(var(--line) * -3.5 + var(--big) * 0.359);
+  font-size: var(--big);
+  line-height: calc(var(--line) * 7);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.photo { position: relative; height: calc(var(--line) * 19.5); width: calc(var(--line) * 19.5 * var(--ratio)); }
+.photo img { position: absolute; max-width: none; }
+.ticker > * { margin: 0 !important; top: 0 !important; font-size: var(--body) !important; line-height: var(--pitch) !important; }
+.grid { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #d04fd0 0 1px, transparent 1px var(--col-w)); }
+.grid i { position: absolute; left: 0; right: 0; height: calc(var(--line) * 3.5); background: #3d8fc455; }
+.grid i:nth-child(1) { top: calc(var(--line) * 0); }
+.grid i:nth-child(2) { top: calc(var(--line) * 7); }
+.grid i:nth-child(3) { top: calc(var(--line) * 14); }
+.grid i:nth-child(4) { top: calc(var(--line) * 21); }
+.grid i:nth-child(5) { top: calc(var(--line) * 28); }
+.grid i:nth-child(6) { top: calc(var(--line) * 35); }
+.grid i:nth-child(7) { top: calc(var(--line) * 42); }
+.grid i:nth-child(8) { top: calc(var(--line) * 49); }
+.grid i:nth-child(9) { top: calc(var(--line) * 56); }
