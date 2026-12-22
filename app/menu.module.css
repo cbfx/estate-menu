@@ -81,9 +81,16 @@
   grid-column: 1;
   text-align: right;
 }
+.secondaryColumn .header { padding-left: calc(var(--u) * 3); }
 .price {
   white-space: nowrap;
   color: var(--quiet);
+}
+.header {
+  color: var(--quiet);
+  text-decoration: underline;
+  text-decoration-thickness: calc(var(--u) * 0.06);
+  text-underline-offset: calc(var(--u) * 0.14);
 }
 
 /* ---- the last column: wi-fi, what's playing, what's on the bar */
@@ -104,7 +111,6 @@
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .wifiIcon { display: none; }
   .wifi { margin-left: -0.049em; letter-spacing: -0.03em; }
-  .featured .nowPlaying { grid-row: 2; margin-top: 0; }
 }
 
 .nowPlaying {
@@ -149,16 +155,19 @@
   object-position: left bottom;
 }
 
+/* Under the song, pointing down at the amp. */
+.arrow { grid-row: 1; justify-self: center; color: var(--amber); }
+
 /* ---- the shop's projector: narrow gutters, bigger lists.
    --unit is 10.5px at 1024x768. A drink is 8 units tall, a list line 3, and every column starts on a half or whole unit. */
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .container {
     --unit: calc(var(--u) * 0.375);
-    /* One scale, each step 1.316 times the last: extras 20.5, everything else 27, wi-fi 35.5, (47), drinks 61.5. */
-    --item: calc(var(--unit) * 1.8 / 0.7);
-    --body: calc(var(--item) / 1.3158);
-    --middle: calc(var(--item) * 1.3158);
-    --display: calc(var(--item) * 1.3158 * 1.3158 * 1.3158);
+    /* At 1024x768: extras 20.5, everything else 25, wi-fi 35.5, drinks 61.5. */
+    --item: calc(var(--unit) * 2.37);
+    --body: calc(var(--unit) * 1.954);
+    --middle: calc(var(--unit) * 3.383);
+    --display: calc(var(--unit) * 5.858);
     grid-template-columns: calc(var(--unit) * 38.5) calc(var(--unit) * 35) calc(var(--unit) * 22.5);
     column-gap: 0;
   }
@@ -170,7 +179,11 @@
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
   .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); } /* five lines, first to last nine units */
   .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 6) minmax(0, 1fr); column-gap: var(--unit); }
-  .photo { width: calc(var(--unit) * 23); }
+  .photo { width: calc(var(--unit) * 23); margin-bottom: calc(var(--unit) * 22.4); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 45); }
+  .arrow { margin-top: calc(var(--unit) * 48.5); height: calc(var(--unit) * 3.81); }
+  .secondaryColumn .header { padding-left: calc(var(--unit) * 7); }
+  .onBar { grid-row: 2; }
   .espressoItem .price {
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
@@ -182,21 +195,22 @@
 @media (min-aspect-ratio: 3001/2000) and (min-width: 601px) {
   .container {
     --unit: min(calc(100vw / 113.7778), calc(100vh / 64));
-    --rows: repeat(8, calc(var(--unit) * 4.25)) calc(var(--unit) * 4.75);
-    /* One scale, each step 1.4 times the last. At 1080p: extras 30, everything else 42, wi-fi 59, drinks 83. */
-    --item: calc(var(--unit) * 2.5);
-    --body: calc(var(--item) / 1.4);
-    --middle: calc(var(--item) * 1.4);
-    --display: calc(var(--item) * 1.4 * 1.4);
+    --rows: repeat(9, calc(var(--unit) * 4.25)) calc(var(--unit) * 1.75);
+    /* At 1920x1080: extras 30, everything else 39, wi-fi 59, drinks 83. */
+    --item: calc(var(--unit) * 2.3);
+    --body: calc(var(--unit) * 1.7857);
+    --middle: calc(var(--unit) * 3.5);
+    --display: calc(var(--unit) * 4.9);
     grid-template-columns: calc(var(--unit) * 36.5) calc(var(--unit) * 37) calc(var(--unit) * 32);
-    grid-template-rows: calc(var(--unit) * 52.75);
+    grid-template-rows: calc(var(--unit) * 55.75);
     gap: 0;
   }
   .primaryColumn,
   .featured { grid-template-rows: var(--rows); row-gap: calc(var(--unit) * 1.75); }
   .primaryColumn { grid-column: 1; }
-  .secondaryColumn { grid-column: 2; display: block; }
-  .secondaryColumn > * + * { margin-top: calc(var(--unit) * 6); } /* two empty lines between sections */
+  .secondaryColumn { grid-column: 2; display: block; padding-right: calc(var(--unit) * 2); }
+  .secondaryColumn > * + * { margin-top: calc(var(--unit) * 3); } /* one empty line between sections */
+  .secondaryColumn .header { padding-left: calc(var(--unit) * 6.5); }
   .featured { grid-column: 3; }
   .espressoItem { --pitch: calc(var(--unit) * 6); }
   .secondaryColumn .items,
@@ -204,9 +218,11 @@
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
   .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); }
   .item { grid-template-columns: calc(var(--unit) * 5.5) minmax(0, 1fr); column-gap: var(--unit); }
+  .onBar { grid-row: 2; }
   .wifi { --pitch: calc(var(--unit) * 6); }
-  .featured .nowPlaying { margin-top: calc(var(--unit) * 6); }
-  .photo { width: calc(var(--unit) * 27.4); }
+  .photo { width: calc(var(--unit) * 27.4); margin-bottom: calc(var(--unit) * 15); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 45); } /* level with a line of the list */
+  .arrow { margin-top: calc(var(--unit) * 48.25); height: calc(var(--unit) * 4); }
   .espressoItem .price {
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
@@ -239,7 +255,8 @@
   .primaryColumn { gap: 0; }
   .primaryColumn .items { margin-bottom: var(--u); }
   .espressoItem { --pitch: calc(var(--u) * 2.4); }
-  .nowPlaying { margin-top: calc(var(--u) * -0.8); }
+  .nowPlaying { margin-top: 0; }
+  .arrow { display: none; }
   .container .grid { display: none; }
 }
 
