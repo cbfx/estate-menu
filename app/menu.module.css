@@ -104,7 +104,6 @@
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .wifiIcon { display: none; }
   .wifi { margin-left: -0.049em; letter-spacing: -0.03em; }
-  .featured .nowPlaying { grid-row: 2; margin-top: 0; }
 }
 
 .nowPlaying {
@@ -149,6 +148,9 @@
   object-position: left bottom;
 }
 
+/* Under the song, pointing down at the amp. */
+.arrow { grid-row: 1; color: var(--amber); }
+
 /* ---- the shop's projector: narrow gutters, bigger lists.
    --unit is 10.5px at 1024x768. A drink is 8 units tall, a list line 3, and every column starts on a half or whole unit. */
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
@@ -170,7 +172,9 @@
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
   .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); } /* five lines, first to last nine units */
   .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 6) minmax(0, 1fr); column-gap: var(--unit); }
-  .photo { width: calc(var(--unit) * 23); }
+  .photo { width: calc(var(--unit) * 23); margin-bottom: calc(var(--unit) * 6.4); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 58); } /* level with the list's last line */
+  .arrow { margin-top: calc(var(--unit) * 61.5); height: calc(var(--unit) * 5); }
   .espressoItem .price {
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
@@ -205,8 +209,9 @@
   .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); }
   .item { grid-template-columns: calc(var(--unit) * 5.5) minmax(0, 1fr); column-gap: var(--unit); }
   .wifi { --pitch: calc(var(--unit) * 6); }
-  .featured .nowPlaying { margin-top: calc(var(--unit) * 6); }
-  .photo { width: calc(var(--unit) * 27.4); }
+  .photo { width: calc(var(--unit) * 27.4); margin-bottom: calc(var(--unit) * 6); }
+  .featured .nowPlaying { margin-top: calc(var(--unit) * 48); } /* level with a line of the list */
+  .arrow { margin-top: calc(var(--unit) * 51.25); height: calc(var(--unit) * 5.25); }
   .espressoItem .price {
     font-size: var(--item);
     transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--item) * 0.359));
@@ -239,7 +244,8 @@
   .primaryColumn { gap: 0; }
   .primaryColumn .items { margin-bottom: var(--u); }
   .espressoItem { --pitch: calc(var(--u) * 2.4); }
-  .nowPlaying { margin-top: calc(var(--u) * -0.8); }
+  .nowPlaying { margin-top: 0; }
+  .arrow { display: none; }
   .container .grid { display: none; }
 }
 

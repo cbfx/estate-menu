@@ -28,11 +28,15 @@ export default function Featured() {
         </svg>
         coffeetime1234
       </div>
-      <NowPlaying />
       <div className={`${styles.items} ${styles.onBar}`}>
         {data.name && <div style={hang("Y")}>You are currently drinking {data.name}.</div>}
       </div>
       <img className={styles.photo} src={data.imageUrl} alt={data.name ?? "Espresso of the day"} />
+      <NowPlaying />
+      {/* Points at the amp, which sits right below this corner of the screen. */}
+      <svg className={styles.arrow} viewBox="0 0 48 84" fill="none" stroke="currentColor" strokeWidth={5} aria-hidden="true">
+        <path d="M24 0V80M3.5 59.5 24 80 44.5 59.5" />
+      </svg>
     </div>
   );
 }
