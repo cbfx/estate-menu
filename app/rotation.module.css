@@ -12,3 +12,11 @@
   justify-content: center;
   will-change: transform, filter, opacity;
 }
+
+/* Phones: the menu is longer than the screen, so it takes its own height and the page scrolls. */
+@media (max-width: 600px) {
+  .screen {
+    position: relative;
+    display: block;
+  }
+}

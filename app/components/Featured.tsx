@@ -1,5 +1,6 @@
 import styles from "../menu.module.css";
 import featured from "../featured.json";
+import { hang } from "../hang";
 import NowPlaying from "./NowPlaying";
 
 type FeaturedData = { name?: string | null; imageUrl?: string | null };
@@ -10,12 +11,15 @@ export default function Featured() {
 
   return (
     <div className={styles.featured}>
+      <div className={`${styles.items} ${styles.wifiLabel}`}>
+        <div className={styles.header} style={hang("W")}>
+          Wi-Fi
+        </div>
+      </div>
       <div className={styles.wifi}>
         <svg
           className={styles.wifiIcon}
           viewBox="0 0 24 24"
-          width="1em"
-          height="1em"
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
@@ -30,15 +34,13 @@ export default function Featured() {
         coffeetime1234
       </div>
       <NowPlaying />
-      <div className={styles.section}>
-        <div className={styles.header}>On espresso bar:</div>
-        <div className={styles.items}>
-          <div className={styles.item}>
-            <span className={styles.name}>{data.name}</span>
-          </div>
+      <div className={`${styles.items} ${styles.onBar}`}>
+        <div className={styles.header} style={hang("On")}>
+          On espresso bar:
         </div>
+        <div style={hang(data.name)}>{data.name}</div>
       </div>
-      <img src={data.imageUrl} alt={data.name ?? "Espresso of the day"} />
+      <img className={styles.photo} src={data.imageUrl} alt={data.name ?? "Espresso of the day"} />
     </div>
   );
 }

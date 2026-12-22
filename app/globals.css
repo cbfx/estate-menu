@@ -1,3 +1,42 @@
+/*
+ * The grid, shared with cbfx.net and taken from its poster:
+ *   --line     one baseline
+ *   --u        three of them: the pitch of body text
+ *   --quarter  a square, seven lines plus a capital's height; squares repeat every nine lines (3u)
+ * The menu is eight squares tall on every screen. Everything scales with --u, so it fills a TV of any resolution.
+ *
+ * Plain calc() on purpose: shop screens can run old browsers, so no text-box, round() or :has().
+ */
+:root {
+  /* Wide screens: 15 squares across, the same margin on all four sides. 1920x1080 gives exactly 40px. */
+  --u: min(calc(100vw / 48), calc(100vh / 27));
+  --cols: 15;
+
+  --line: calc(var(--u) / 3);
+  --cap: calc(var(--line) * 0.6256);
+  --quarter: calc(var(--line) * 7 + var(--cap));
+  --gutter: calc(var(--line) * 2 - var(--cap));
+
+  /* Three sizes, set by their capitals: 1, 2 and 5 lines, plus the cap line (4 for 5 on squarer screens). DM Sans capitals are 0.7em. */
+  --body: calc((var(--line) + var(--cap)) / 0.7);
+  --middle: calc((var(--line) * 2 + var(--cap)) / 0.7);
+  --display: calc((var(--line) * 5 + var(--cap)) / 0.7);
+
+  --ground: #000000;
+  --ink: #ffffff;
+  --quiet: rgba(255, 255, 255, 0.6); /* prices and headings: 7.4:1 on black */
+  --amber: #ffb000;
+}
+
+/* Projector (1024x768, where --u is 26px) and other squarer screens: 13 squares across, the drinks a step smaller. */
+@media (max-aspect-ratio: 3/2) {
+  :root {
+    --u: min(calc(100vw / 39.3846), calc(100vh / 25));
+    --cols: 13;
+    --display: calc((var(--line) * 4 + var(--cap)) / 0.7);
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -12,11 +51,27 @@ body {
 
 body {
   font-family: "DM Sans", sans-serif;
-  background: #000000;
-  color: #ffffff;
-  line-height: 1.618;
+  font-weight: 400;
+  background: var(--ground);
+  color: var(--ink);
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Phones: one column that scrolls. */
+@media (max-width: 600px) {
+  :root {
+    --u: calc(100vw / 16.24);
+    --cols: 5;
+  }
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    display: block;
+  }
 }

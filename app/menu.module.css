@@ -1,244 +1,194 @@
+/* Eight rows of squares. Three groups of columns, an empty column between each. */
 .container {
-  width: 100%;
+  position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: repeat(var(--cols), var(--quarter));
+  grid-template-rows: repeat(8, var(--quarter));
+  gap: var(--gutter);
 }
 
-/* Let tracks size by their fr, not by non-wrapping content (marquee/image). */
-.container > * {
+.primaryColumn,
+.secondaryColumn,
+.featured {
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(8, var(--quarter));
+  row-gap: var(--gutter);
+  align-items: start;
+  min-width: 0; /* a long name wraps, and the marquee clips, instead of widening the grid */
+}
+.primaryColumn > *,
+.secondaryColumn > *,
+.featured > * {
+  grid-column: 1; /* several blocks can share a row; without this the grid would set them side by side */
   min-width: 0;
 }
 
-.espressoSection {
-  display: flex;
-  flex-direction: column;
+.primaryColumn { grid-column: 1 / 6; }
+.secondaryColumn { grid-column: 7 / 11; }
+.featured { grid-column: 12 / 16; }
+
+@media (max-aspect-ratio: 3/2) {
+  .primaryColumn { grid-column: 1 / 5; }
+  .secondaryColumn { grid-column: 6 / 10; }
+  .featured { grid-column: 11 / 14; }
 }
 
-
-/* A general add-on group after a drink (e.g. Breve under Americano) gets a spacer. */
-.espressoItem + .item {
-  margin-top: 28px;
-}
-
-.espressoItem {
-  font-size: clamp(40px, 5vw, 68px);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  /* 2 × the 36.4px item grid unit, so big rows stay on the vertical grid. */
-  line-height: 72.8px;
-}
-
-.espressoItem .name {
-  color: #ffffff;
-}
-
-.espressoItem .price {
-  font-size: 26px;
+/* Text is placed by its capitals: this lifts a block so its first capitals touch the top of their square. (0.359em is
+   half of DM Sans's ascent and descent, less its capitals.) Every line after it then stands on a baseline. */
+.text {
   position: relative;
-  top: -1.3em;
+  font-size: var(--size);
+  line-height: var(--pitch);
+  top: calc(var(--pitch) / -2 + var(--size) * 0.359);
+}
+
+/* ---- the drinks: one to a row, the price level with the top of the name */
+.espressoItem {
+  --size: var(--display);
+  --pitch: calc(var(--u) * 3);
+  composes: text;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.espressoItem .price {
+  position: absolute;
+  top: 0;
+  margin-left: calc(var(--u) * 0.4);
+  font-size: var(--body);
+  /* From the display line's box to its own capitals, on the same cap line. */
+  line-height: var(--u);
+  transform: translateY(calc(var(--pitch) / 2 - var(--size) * 0.359 - var(--u) / 2 + var(--body) * 0.359));
   letter-spacing: 0;
-  margin-left: 0.3em;
-  color: #ffffff;
-  opacity: 0.6;
+  color: var(--quiet);
 }
 
-.addon {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1.3;
-  margin-top: 28px;
-}
-
-.addon .name {
-  color: #ffffff;
-  line-height: 1.3;
-}
-
-.addon .price {
-  font-weight: 400;
-  white-space: nowrap;
-  color: #ffffff;
-  opacity: 0.6;
-  line-height: 1.3;
-}
-
-.section {
-  margin-bottom: 36.4px; /* 1 grid unit, keeps sections on the vertical grid */
-}
-
-.section:last-child {
-  margin-bottom: 0;
-}
-
+/* ---- lists */
 .items {
-  display: flex;
-  flex-direction: column;
+  --size: var(--body);
+  --pitch: var(--u);
+  composes: text;
 }
-
-.item,
-.modifier {
+.item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
-  font-size: 26px;
-  font-weight: 400;
-  color: #ffffff;
-  line-height: 1.4;
+  gap: calc(var(--u) * 0.5);
 }
-
-/* Modifiers are sub-items of the drink above — indent them. */
-.modifier {
-  padding-left: 12px;
-}
-
-.modifier + .espressoItem {
-  margin-top: 8px;
-}
-
-
-.item .name,
-.modifier .name {
-  color: #ffffff;
-  line-height: 1.4;
-}
-
-.item .price,
-.modifier .price {
-  font-weight: 500;
+.price {
   white-space: nowrap;
-  color: #ffffff;
-  opacity: 0.6;
-  line-height: 1.4;
+  color: var(--quiet);
 }
-
 .header {
-  font-size: 26px;
-  line-height: 1.4;
-  color: #ffffff;
-  opacity: 0.6;
+  color: var(--quiet);
   text-decoration: underline;
+  text-decoration-thickness: calc(var(--u) * 0.06);
+  text-underline-offset: calc(var(--u) * 0.14);
 }
 
-/* Golden spacing scale: 14 → 23 → 37 (each ×phi). */
-.featured {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.featuredTitle {
-  font-size: 26px;
-  line-height: 1.4;
-  color: #ffffff;
-}
-
-/* Wi-Fi line — between item (26px) and Espresso (68px): 26 × phi. */
+/* ---- the last column: wi-fi, what's playing, what's on the bar */
 .wifi {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  font-size: 42px;
-  line-height: 1.4;
-  color: #ffffff;
+  --size: var(--middle);
+  --pitch: calc(var(--u) * 2);
+  composes: text;
+  grid-row: 1;
+  white-space: nowrap;
 }
-
 .wifiIcon {
-  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  vertical-align: -0.12em;
+}
+/* No room for the sign beside the password on squarer screens, so a heading above it says what it is. */
+.wifiLabel { display: none; }
+@media (max-aspect-ratio: 3/2) and (min-width: 601px) {
+  .wifiIcon { display: none; }
+  .wifiLabel { display: block; grid-row: 1; }
+  .wifi { margin-top: var(--u); letter-spacing: -0.03em; }
+  .featured .nowPlaying { grid-row: 2; margin-top: 0; }
 }
 
-/* Marquee hugs the wifi label (tight base step). */
 .nowPlaying {
-  margin-top: 14px;
+  /* The third line of its square, level with the list beside it. */
+  --size: var(--body);
+  --pitch: var(--u);
+  composes: text;
+  grid-row: 1;
+  margin-top: calc(var(--u) * 2);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 26px;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: #ffb000;
+  color: var(--amber);
   overflow: hidden;
   white-space: nowrap;
-  width: 100%;
 }
-
-/* Larger golden gaps separate the info cluster, the on-bar section, and the image. */
-.featured .section {
-  margin-top: 37px;
-  margin-bottom: 0;
-}
-
 .nowPlayingTrack {
   display: inline-block;
+  vertical-align: top;
   white-space: nowrap;
   will-change: transform;
   animation: marquee 18s linear infinite;
 }
-
 .nowPlayingTrack span {
   padding-right: 3ch; /* gap between the repeated copies */
 }
-
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-.featured img {
-  display: block;
+.onBar { grid-row: 3; }
+
+/* Square, as wide as its column, standing on the last line. */
+.photo {
+  grid-row: 5 / -1;
+  align-self: end;
   width: 100%;
-  height: 360px;
-  margin-top: 37px;
+  aspect-ratio: 1;
   object-fit: contain;
-  object-position: center top;
+  object-position: left bottom;
 }
 
-
-/* Projector / XGA (1024×768) and similar: step the whole scale down a notch,
-   keeping the golden ratio (regular 21 → espresso ~54 = 21 × phi^2). */
-@media (max-width: 1100px) {
+/* ---- phones */
+@media (max-width: 600px) {
   .container {
-    gap: 40px;
+    display: block;
+    width: 100vw;
+    padding: calc(var(--u) * 1.2) calc((100vw - var(--u) * 15 + var(--gutter)) / 2);
   }
-  .espressoItem {
-    font-size: 54px;
-    line-height: 58.8px;
+  .primaryColumn,
+  .secondaryColumn,
+  .featured {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--u) * 1.2);
   }
-  .item,
-  .modifier {
-    font-size: 21px;
-  }
-  .section {
-    margin-bottom: 29.4px; /* 1 grid unit at projector scale */
-  }
-  .addon {
-    font-size: 21px;
-  }
-  .espressoItem .price {
-    font-size: 21px;
-  }
-  .header {
-    font-size: 21px;
-  }
-  .featuredTitle {
-    font-size: 21px;
-  }
-  .wifi {
-    font-size: 34px; /* 21 × phi at projector scale */
-  }
-  .nowPlaying {
-    font-size: 21px;
-  }
+  .secondaryColumn,
+  .featured { margin-top: calc(var(--u) * 2); }
+  .primaryColumn { gap: 0; }
+  .primaryColumn .items { margin-bottom: var(--u); }
+  .espressoItem { --pitch: calc(var(--u) * 2.4); }
+  .nowPlaying { margin-top: calc(var(--u) * -0.8); }
+  .container .grid { display: none; }
 }
 
-@media (max-width: 520px) {
-  .container {
-    grid-template-columns: 1fr;
-    gap: 60px;
-    max-width: 600px;
-  }
+/* ---- press g: the squares and baselines */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-template-rows: inherit;
+  gap: inherit;
+}
+/* Fifteen columns' worth are rendered; narrower layouts show as many as fit. */
+.grid { grid-auto-rows: 0; row-gap: var(--gutter); overflow: hidden; }
+.grid i { box-shadow: inset 0 0 0 1px #8a2a8a; background: #20638e55; }
+.grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#3d8fc4aa 1px, transparent 0) 0 var(--cap) / 100% var(--line) repeat-y;
 }
