@@ -158,12 +158,16 @@
   object-position: left bottom;
 }
 
-/* ---- the shop's projector: narrow gutters, and everything but the drinks and Latte's extras a step bigger.
+/* ---- the shop's projector: narrow gutters, bigger lists.
    --unit is 10.5px at 1024x768. A drink is 8 units tall, a list line 3, and every column starts on a whole unit. */
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .container {
     --unit: calc(var(--u) * 0.375);
+    /* One scale, each step 1.35 times the last: extras 18.5, everything else 25, wi-fi 34, (46), drinks 62. */
     --item: calc(var(--unit) * 1.6667 / 0.7);
+    --body: calc(var(--item) / 1.35);
+    --middle: calc(var(--item) * 1.35);
+    --display: calc(var(--item) * 1.35 * 1.35 * 1.35);
     grid-template-columns: calc(var(--unit) * 39) calc(var(--unit) * 34) calc(var(--unit) * 23);
     column-gap: 0;
   }
@@ -173,6 +177,7 @@
   .secondaryColumn .items,
   .featured .items,
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
+  .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); } /* five lines, first to last nine units */
   .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 7 - var(--gutter)) minmax(0, 1fr); }
   .secondaryColumn .header { padding-left: calc(var(--unit) * 7); }
   .espressoItem .price {
