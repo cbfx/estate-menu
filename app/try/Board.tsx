@@ -10,6 +10,8 @@ import Grid from "./Grid";
 
 // The drawing's own edges inside today's picture (62,18 to 939,1107 of 1000x1125), so ink sits on the column, not its margin.
 const INK = { x: 62 / 877, y: 18 / 1089, w: 1000 / 877, h: 1125 / 1089, ratio: 877 / 1089 };
+// Columns, in baselines from the left edge.
+const COFFEE = 28, LIST = 45, PRICE = 71;
 const vars = (v: Record<string, number>) => v as CSSProperties;
 
 /** A block that starts on a column and on a line of body text. */
@@ -32,32 +34,34 @@ function List({ rows, col, price, line }: { rows: Row[]; col: number; price: num
 }
 
 export default function Board() {
-  // Latte last, so its extras follow it and the six drinks stay one block.
-  const drinks = espresso.filter((r) => r.kind === "espresso").sort((a, b) => +(a.name === "Latte") - +(b.name === "Latte"));
-  const extras = espresso.filter((r) => r.kind !== "espresso");
   const [more, specialty, not] = sections.map((g) => g.filter((r) => r.kind !== "header"));
-  const list = { col: 14, price: 21 };
+  const list = { col: LIST, price: PRICE };
   return (
     <div className={s.page} data-try>
       <div className={s.drinks}>
-        {drinks.map((r) => (
-          <div key={r.name} className={s.drink} style={hang(r.name)}>
-            <span>{r.name}</span><span className={s.drinkPrice}>{resolvePrice(r)}</span>
-          </div>
-        ))}
+        {espresso.map((r) =>
+          r.kind === "espresso" ? (
+            <div key={r.name} className={s.drink} style={hang(r.name)}>
+              <span>{r.name}</span><span className={s.drinkPrice}>{resolvePrice(r)}</span>
+            </div>
+          ) : (
+            <div key={r.name} className={s.extra}>
+              <div style={hang(r.name)}>{r.name}</div><span className={s.price} style={hang(resolvePrice(r))}>{resolvePrice(r)}</span>
+            </div>
+          ),
+        )}
       </div>
-      <List rows={extras} col={0} price={5} line={12} />
 
-      {/* Today's coffee: from the top of Latte to the last line of the list, its name below. */}
+      {/* Today's coffee: from the top of Latte to the foot of Americano, its name below. */}
       <div className={s.photo} style={vars({ "--ratio": INK.ratio })}>
         <img src={featured.imageUrl ?? ""} alt="" style={{ left: `${-INK.x * 100}%`, top: `${-INK.y * 100}%`, width: `${INK.w * 100}%`, height: `${INK.h * 100}%` }} />
       </div>
-      <At col={8} line={18} to={13}><div className={s.list}><div style={hang(featured.name)}>{featured.name}</div></div></At>
+      <At col={COFFEE} line={16} to={LIST}><div className={s.list}><div style={hang(featured.name)}>{featured.name}</div></div></At>
 
       <List rows={more} {...list} line={1} />
       <List rows={specialty} {...list} line={4} />
       <List rows={not} {...list} line={10} />
-      <At col={14} line={18} to={22}>
+      <At col={LIST} line={18} to={76}>
         <div className={s.list}><div style={hang("c")}>coffeetime1234</div><div className={s.ticker}><NowPlaying /></div></div>
       </At>
       <Grid />
