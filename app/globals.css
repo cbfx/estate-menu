@@ -24,15 +24,17 @@
 
   --ground: #000000;
   --ink: #ffffff;
-  --quiet: rgba(255, 255, 255, 0.6); /* prices and headings: 7.4:1 on black */
+  /* Prices and headings. Bright for a grey, because on a projector black is only as dark as the wall. */
+  --quiet: rgba(255, 255, 255, 0.8);
   --amber: #ffb000;
 }
 
-/* Projector (1024x768, where --u is 26px) and other squarer screens: 13 squares across, the drinks a step smaller. */
+/* The shop's projector (1024x768, where --u is 28px) and other squarer screens: 12 squares across, nearly edge to edge
+   since a projector crops nothing, and the drinks a step smaller. */
 @media (max-aspect-ratio: 3/2) {
   :root {
-    --u: min(calc(100vw / 39.3846), calc(100vh / 25));
-    --cols: 13;
+    --u: min(calc(100vw / 36.5714), calc(100vh / 25));
+    --cols: 12;
     --display: calc((var(--line) * 4 + var(--cap)) / 0.7);
   }
 }

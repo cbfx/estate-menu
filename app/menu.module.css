@@ -1,4 +1,4 @@
-/* Eight rows of squares. Three groups of columns, an empty column between each. */
+/* Eight rows of squares, three groups of columns. */
 .container {
   position: relative;
   display: grid;
@@ -30,9 +30,9 @@
 .featured { grid-column: 12 / 16; }
 
 @media (max-aspect-ratio: 3/2) {
-  .primaryColumn { grid-column: 1 / 5; }
+  .primaryColumn { grid-column: 1 / 6; }
   .secondaryColumn { grid-column: 6 / 10; }
-  .featured { grid-column: 11 / 14; }
+  .featured { grid-column: 10 / 13; }
 }
 
 /* Text is placed by its capitals: this lifts a block so its first capitals touch the top of their square. (0.359em is
@@ -70,12 +70,19 @@
   --pitch: var(--u);
   composes: text;
 }
+/* The price has the first square and the name starts on the next, so the eye never crosses a gap to match them. */
 .item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: calc(var(--u) * 0.5);
+  display: grid;
+  grid-template-columns: var(--quarter) minmax(0, 1fr);
+  column-gap: var(--gutter);
 }
+.item .price {
+  grid-row: 1;
+  grid-column: 1;
+  text-align: right;
+}
+.primaryColumn .item .price { text-align: left; } /* in line with the drinks above */
+.secondaryColumn .header { padding-left: calc(var(--u) * 3); }
 .price {
   white-space: nowrap;
   color: var(--quiet);
@@ -138,6 +145,9 @@
 }
 
 .onBar { grid-row: 3; }
+@media (max-aspect-ratio: 3/2) {
+  .onBar { grid-row: 4; } /* beside shorter names */
+}
 
 /* Square, as wide as its column, standing on the last line. */
 .photo {

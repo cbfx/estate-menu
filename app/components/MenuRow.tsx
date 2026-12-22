@@ -11,9 +11,18 @@ export default function MenuRow({ price, name, kind }: Row) {
     );
   }
 
+  if (kind === "espresso") {
+    return (
+      <div className={styles.espressoItem} style={hang(name)}>
+        <span>{name}</span>
+        <span className={styles.price}>{price}</span>
+      </div>
+    );
+  }
+
   return (
-    <div className={kind === "espresso" ? styles.espressoItem : styles.item} style={hang(name)}>
-      <span>{name}</span>
+    <div className={styles.item}>
+      <span style={hang(name)}>{name}</span>
       <span className={styles.price}>{price}</span>
     </div>
   );
