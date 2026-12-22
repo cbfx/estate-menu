@@ -33,7 +33,7 @@
    since a projector crops nothing, and the drinks a step smaller. */
 @media (max-aspect-ratio: 3/2) {
   :root {
-    --u: min(calc(100vw / 36.5714), calc(100vh / 25));
+    --u: min(calc(100vw / 36), calc(100vh / 25));
     --cols: 12;
     --display: calc((var(--line) * 4 + var(--cap)) / 0.7);
   }
