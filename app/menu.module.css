@@ -163,9 +163,9 @@
 @media (max-aspect-ratio: 3/2) and (min-width: 601px) {
   .container {
     --unit: calc(var(--u) * 0.375);
-    /* At 1024x768: extras 20.5, everything else 25, wi-fi 35.5, drinks 61.5. */
+    /* At 1024x768: lists and extras 25, wi-fi 35.5, drinks 61.5. */
     --item: calc(var(--unit) * 2.37);
-    --body: calc(var(--unit) * 1.954);
+    --body: var(--item);
     --middle: calc(var(--unit) * 3.383);
     --display: calc(var(--unit) * 5.858);
     grid-template-columns: calc(var(--unit) * 38.5) calc(var(--unit) * 35) calc(var(--unit) * 22.5);
@@ -177,7 +177,7 @@
   .secondaryColumn .items,
   .featured .items,
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
-  .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); } /* five lines, first to last nine units */
+  .primaryColumn .items { --pitch: calc(var(--unit) * 3); }
   .secondaryColumn .item { grid-template-columns: calc(var(--unit) * 6) minmax(0, 1fr); column-gap: var(--unit); }
   .photo { width: calc(var(--unit) * 23); margin-bottom: calc(var(--unit) * 22.4); }
   .featured .nowPlaying { margin-top: calc(var(--unit) * 45); }
@@ -196,9 +196,9 @@
   .container {
     --unit: min(calc(100vw / 113.7778), calc(100vh / 64));
     --rows: repeat(9, calc(var(--unit) * 4.25)) calc(var(--unit) * 1.75);
-    /* At 1920x1080: extras 30, everything else 39, wi-fi 59, drinks 83. */
+    /* At 1920x1080: lists and extras 39, wi-fi 59, drinks 83. */
     --item: calc(var(--unit) * 2.3);
-    --body: calc(var(--unit) * 1.7857);
+    --body: var(--item);
     --middle: calc(var(--unit) * 3.5);
     --display: calc(var(--unit) * 4.9);
     grid-template-columns: calc(var(--unit) * 36.5) calc(var(--unit) * 37) calc(var(--unit) * 32);
@@ -216,8 +216,9 @@
   .secondaryColumn .items,
   .featured .items,
   .featured .nowPlaying { --size: var(--item); --pitch: calc(var(--unit) * 3); }
-  .primaryColumn .items { --pitch: calc(var(--unit) * 2.25); }
+  .primaryColumn .items { --pitch: calc(var(--unit) * 3); }
   .item { grid-template-columns: calc(var(--unit) * 5.5) minmax(0, 1fr); column-gap: var(--unit); }
+  .primaryColumn .item { grid-template-columns: calc(var(--unit) * 6.25) minmax(0, 1fr); } /* room for the plus */
   .onBar { grid-row: 2; }
   .wifi { --pitch: calc(var(--unit) * 6); }
   .photo { width: calc(var(--unit) * 27.4); margin-bottom: calc(var(--unit) * 15); }
