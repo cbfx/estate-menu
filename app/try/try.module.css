@@ -26,7 +26,7 @@
   font-size: var(--body);
   line-height: var(--pitch);
 }
-.item { position: relative; }
+.item { position: relative; letter-spacing: -0.01em; }
 .price, .drinkPrice { color: var(--quiet); white-space: nowrap; }
 .price { position: absolute; top: 0; left: calc(var(--col-w) * var(--price)); }
 .drinks { position: absolute; top: calc(var(--step) / -2 + var(--big) * 0.359); left: 0; }
@@ -51,6 +51,8 @@
 .extra .price { left: calc(var(--line) * 19); }
 .extra + .drink { margin-top: var(--line); }
 .photo { position: absolute; left: calc(var(--line) * 28); top: calc(var(--line) * 20); height: calc(var(--line) * 19.5); width: calc(var(--line) * 19.5 * var(--ratio)); }
+/* Cuts the empty lower-left corner: this picture has a stray dot there, right beside a price. */
+.photo { clip-path: polygon(0 0, 100% 0, 100% 100%, 18% 100%, 18% 79%, 0 62%); }
 .photo img { position: absolute; max-width: none; }
 .ticker > * { margin: 0 !important; top: 0 !important; font-size: calc(var(--line) * 1.6667 / 0.7) !important; line-height: calc(var(--line) * 3) !important; } /* its own --pitch is the live menu's */
 .grid {
