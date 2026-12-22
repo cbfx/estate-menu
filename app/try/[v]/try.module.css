@@ -1,0 +1,59 @@
+/* Same grid, fewer and bigger squares. --cols squares across, --rows lines of body text down. */
+.page {
+  --line: calc(var(--u) / 3);
+  --cap: calc(var(--line) * 0.6256);
+  --quarter: calc(var(--line) * 7 + var(--cap));
+  --gutter: calc(var(--line) * 2 - var(--cap));
+  --body: calc((var(--line) + var(--cap)) / 0.7);
+  position: relative;
+  width: calc(var(--u) * 3 * var(--cols) - var(--gutter));
+  height: calc(var(--u) * (var(--rows) - 1) + var(--line) + var(--cap));
+}
+.v1 { --u: min(calc(100vw / 30.1), calc(100vh / 22.4)); --cols: 10; --rows: 22; --big: calc((var(--line) * 3 + var(--cap)) / 0.7); --step: calc(var(--line) * 7); }
+.v2 { --u: min(calc(100vw / 26.95), calc(100vh / 20.2)); --cols: 9; --rows: 20; --big: calc((var(--line) * 2 + var(--cap)) / 0.7); --step: calc(var(--line) * 6); }
+.v3 { --u: min(calc(100vw / 24.1), calc(100vh / 18.2)); --cols: 8; --rows: 18; }
+
+.at {
+  position: absolute;
+  left: calc(var(--u) * 3 * var(--col));
+  top: calc(var(--u) * var(--row));
+  width: calc(var(--u) * 3 * var(--span) - var(--gutter));
+}
+.list, .ticker {
+  position: relative;
+  top: calc(var(--u) / -2 + var(--body) * 0.359);
+  font-size: var(--body);
+  line-height: var(--u);
+}
+/* Under a big drink: up one baseline, so the gap above and below the extras is closer to even. */
+.extra { left: 0; transform: translateY(calc(var(--line) * -1)); max-width: calc(var(--u) * 15 - var(--gutter)); }
+.gap { margin-top: var(--u); }
+.nowrap { white-space: nowrap; }
+.item { display: grid; grid-template-columns: var(--quarter) minmax(0, 1fr); column-gap: var(--gutter); }
+.price { text-align: right; color: var(--quiet); }
+.quiet { color: var(--quiet); }
+.header { color: var(--quiet); text-decoration: underline; text-decoration-thickness: calc(var(--u) * 0.06); text-underline-offset: calc(var(--u) * 0.14); }
+.list > .header:not(:only-child):first-child { padding-left: 0; }
+.gap .header, .at > div > .list > .header { padding-left: calc(var(--u) * 3); }
+
+.drink {
+  position: relative;
+  height: var(--step);
+  top: calc(var(--step) / -2 + var(--big) * 0.359);
+  font-size: var(--big);
+  line-height: var(--step);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.drinkPrice {
+  position: absolute;
+  top: 0;
+  margin-left: calc(var(--u) * 0.35);
+  font-size: var(--body);
+  line-height: var(--u);
+  letter-spacing: 0;
+  color: var(--quiet);
+  transform: translateY(calc(var(--step) / 2 - var(--big) * 0.359 - var(--u) / 2 + var(--body) * 0.359));
+}
+.photo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: right top; }
+.ticker > * { margin: 0 !important; top: 0 !important; grid-row: auto !important; font-size: var(--body) !important; line-height: var(--u) !important; }
