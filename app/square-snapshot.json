@@ -269,6 +269,12 @@
     "amountCents": 500,
     "currency": "USD"
   },
+  "FK5W2IKKLOUCMM5RL42CB7WH": {
+    "label": "El Salvador - Natural",
+    "price": "20.00",
+    "amountCents": 2000,
+    "currency": "USD"
+  },
   "FUJAS5L26EI6TLVXVMU2KPIY": {
     "label": "El Salvador -Washed",
     "price": "18.00",
@@ -819,12 +825,6 @@
     "label": "Lactose Free Whole Milk",
     "price": "+0.00",
     "amountCents": 0,
-    "currency": "USD"
-  },
-  "Z5AEBEP6SFLAYSOIYFZUU7HG": {
-    "label": "Papa La Mexicana",
-    "price": "4.00",
-    "amountCents": 400,
     "currency": "USD"
   },
   "ZN3D6AVYYWUNMS64JOYOSFIJ": {
